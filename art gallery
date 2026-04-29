@@ -1,0 +1,92 @@
+import streamlit as st
+import pandas as pd
+
+# Page Settings
+st.set_page_config(page_title="Art Gallery Blockchain Project", page_icon="🎨", layout="wide")
+
+# Title
+st.title("🎨 Art Gallery")
+st.subheader("Blockchain Startup Design Project")
+
+st.markdown("---")
+
+# Sidebar
+st.sidebar.title("Navigation")
+page = st.sidebar.radio("Go to", ["Startup Details", "Blockchain Flow", "Token Utility", "Benefits"])
+
+# Startup Details
+if page == "Startup Details":
+    st.header("📌 Startup Table")
+
+    startup = pd.DataFrame({
+        "Item": [
+            "Startup Name",
+            "Business Problem",
+            "Target Customer",
+            "How Blockchain is Used",
+            "Main Actors",
+            "Product / Service",
+            "Benefit of Blockchain",
+            "Risk / Challenge"
+        ],
+        "Details": [
+            "Art Gallery Chain",
+            "Fake paintings, ownership disputes, no transparency",
+            "Artists, collectors, galleries, buyers",
+            "Each artwork gets digital certificate on blockchain",
+            "Artist, Gallery, Buyer, Platform",
+            "Blockchain Art Marketplace",
+            "Authenticity proof and secure ownership",
+            "Users may not know blockchain technology"
+        ]
+    })
+
+    st.table(startup)
+
+# Blockchain Flow
+elif page == "Blockchain Flow":
+    st.header("⛓️ Mini Blockchain Flow")
+
+    flow = pd.DataFrame({
+        "Block": [1, 2, 3, 4],
+        "Actor": ["Artist", "Platform", "Gallery", "Buyer"],
+        "Activity": [
+            "Created original artwork",
+            "Generated blockchain certificate",
+            "Displayed artwork for sale",
+            "Purchased and ownership transferred"
+        ]
+    })
+
+    st.table(flow)
+
+# Token Utility
+elif page == "Token Utility":
+    st.header("🪙 Token Utility")
+
+    token = pd.DataFrame({
+        "Token Name": ["ArtCoin"],
+        "Purpose": ["Rewards buyers, pays fees, artist royalty payments"]
+    })
+
+    st.table(token)
+
+# Benefits
+elif page == "Benefits":
+    st.header("📖 How Blockchain Improves Art Business")
+
+    st.write("""
+    Blockchain improves the art business by preventing fake art sales
+    and securing ownership records.
+
+    Every artwork gets a unique digital certificate stored permanently
+    on blockchain. Buyers can verify if the artwork is original.
+
+    Whenever the art is sold, ownership changes are recorded.
+    Artists can receive royalty payments automatically through
+    smart contracts.
+
+    This creates trust, transparency, and fair rewards for creators.
+    """)
+
+st.success("✅ Art Gallery Blockchain Project Ready")
